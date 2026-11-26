@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM"],
+    "module": "CommonJS",
+    "rootDir": ".",
+    "outDir": ".test-dist",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "noEmit": false
+  },
+  "include": [
+    "src/shared/date/**/*.ts",
+    "src/shared/storage/**/*.ts",
+    "src/features/timer/timer.ts",
+    "src/features/timer/timer.types.ts",
+    "src/features/journal/journal.ts",
+    "src/features/journal/journal.types.ts",
+    "src/features/progress/progress.ts",
+    "src/features/progress/progress.types.ts",
+    "src/features/youtube/**/*.ts",
+    "tests/**/*.ts",
+    "tests/**/*.d.ts"
+  ]
+}

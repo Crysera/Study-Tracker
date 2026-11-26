@@ -1,0 +1,57 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import {
+  formatDurationHMS,
+  formatDurationSummary,
+  splitIntervalByLocalDate,
+  toLocalDateKey,
+} from "../src/shared/date/date";
+
+test("toLocalDateKey builds YYYY-MM-DD from local calendar fields", () => {
+  const localLateNight = new Date(2026, 10, 25, 23, 55, 0, 0);
+  assert.equal(toLocalDateKey(localLateNight), "2026-11-25");
+
+  const localEarlyMorning = new Date(2026, 0, 5, 0, 5, 0, 0);
+  assert.equal(toLocalDateKey(localEarlyMorning), "2026-01-05");
+});
+
+test("formatDurationHMS formats milliseconds as HH:MM:SS", () => {
+  assert.equal(formatDurationHMS(-500), "00:00:00");
+  assert.equal(formatDurationHMS(0), "00:00:00");
+  assert.equal(formatDurationHMS(999), "00:00:00");
+  assert.equal(formatDurationHMS(61_000), "00:01:01");
+  assert.equal(formatDurationHMS(3_661_500), "01:01:01");
+});
+
+test("formatDurationSummary formats zero, seconds, and hours/minutes", () => {
+  assert.equal(formatDurationSummary(0), "0h 00m");
+  assert.equal(formatDurationSummary(42_000), "42s");
+  assert.equal(formatDurationSummary(3_900_000), "1h 05m");
+});
+
+test("splitIntervalByLocalDate splits intervals across local midnight", () => {
+  const start = new Date(2026, 10, 25, 23, 40, 0, 0).getTime();
+  const end = new Date(2026, 10, 26, 0, 25, 0, 0).getTime();
+
+  const slices = splitIntervalByLocalDate(start, end);
+  assert.deepEqual(slices, [
+    { dateKey: "2026-11-25", durationMs: 20 * 60_000 },
+    { dateKey: "2026-11-26", durationMs: 25 * 60_000 },
+  ]);
+});
+
+test("splitIntervalByLocalDate handles multi-day spans and empty intervals", () => {
+  assert.deepEqual(splitIntervalByLocalDate(1000, 1000), []);
+  assert.deepEqual(splitIntervalByLocalDate(2000, 1000), []);
+
+  const day1Start = new Date(2026, 10, 24, 23, 0, 0, 0).getTime();
+  const day3End = new Date(2026, 10, 26, 1, 0, 0, 0).getTime();
+  const slices = splitIntervalByLocalDate(day1Start, day3End);
+
+  assert.equal(slices.length, 3);
+  assert.equal(slices[0].dateKey, "2026-11-24");
+  assert.equal(slices[0].durationMs, 60 * 60_000);
+  assert.equal(slices[1].dateKey, "2026-11-25");
+  assert.equal(slices[2].dateKey, "2026-11-26");
+  assert.equal(slices[2].durationMs, 60 * 60_000);
+});
