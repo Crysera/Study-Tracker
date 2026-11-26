@@ -25,13 +25,22 @@ Originally envisioned around a **100-hour DSA and Computer Science learning goal
 ## Dashboard Preview
 
 <p align="center">
-  <img src="docs/screenshots/dashboard.png" alt="StudyLog Dashboard" width="95%">
+  <img src="./docs/screenshot/manual_mode.png" alt="StudyLog Manual Study Mode" width="95%" />
 </p>
 
 <p align="center">
-  <em>A minimal workspace for focused learning, study tracking and daily reflection.</em>
+  <em>Manual study timer, progress tracking, and daily study journal.</em>
 </p>
 
+<p align="center">
+  <img src="./docs/screenshot/youtube_mode.png" alt="StudyLog YouTube Study Mode" width="95%" />
+</p>
+
+<p align="center">
+  <em>YouTube study mode for tracking video-based sessions.</em>
+</p>
+
+---
 ---
 
 ## Core Features
